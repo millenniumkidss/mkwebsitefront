@@ -1,3 +1,6 @@
+const API_URL = "mkwebsitebackend-production.up.railway.app";
+
+
 document.addEventListener("DOMContentLoaded", function () {
 
     const loginForm =
@@ -30,7 +33,7 @@ document.addEventListener("DOMContentLoaded", function () {
         try {
 
             const response = await fetch(
-                "http://localhost:8080/api/admin/login",
+                `${API_URL}/api/admin/login`,
                 {
                     method: "POST",
 

@@ -505,7 +505,7 @@
 
               <h1 class="wow fadeInUp">
                 Millennium Kidss Nagpur
-
+                <!-- 
                 <span
                   style="
                     border: 2px solid white;
@@ -519,7 +519,9 @@
                     border-radius: 5px;
                   "
                   >Preschool & Daycare</span
-                >
+                > -->
+
+                <span class="banner-tag">Preschool &amp; Daycare</span>
               </h1>
 
               <p class="wow fadeInUp" data-wow-delay="200ms">
@@ -742,7 +744,7 @@
             <div class="col-lg-5">
               <div class="about-style-seven-thumb">
                 <img
-                  src="img/about/9.webp"
+                  src="img/about/91.jpg"
                   alt="Early childhood education in Nagpur with books and fun learning activities"
                 />
                 <img src="img/shape/67.png" alt="millennium-kidss-about" />
@@ -1061,12 +1063,12 @@
                 <h4 class="sub-title">Session Times</h4>
                 <h2 class="title split-text">
                   Full day care from <br />
-                  9.00am to 7.00pm
+                  8.00am to 7.00pm
                 </h2>
               </div>
               <ul>
                 <!-- <li>Early Drop Off <strong>8.00am – 10.00am</strong></li> -->
-                <li>Morning <strong>9.00am – 12.00am</strong></li>
+                <li>Morning <strong>8.00am – 12.00pm</strong></li>
                 <li>Lunch <strong>12noon – 1.00pm</strong></li>
                 <li>Afternoon <strong>12.00pm – 3.00pm</strong></li>
                 <li>Evening <strong>4.00pm – 7.00pm</strong></li>
@@ -1341,11 +1343,12 @@
       </div>
       <div class="container">
         <div class="row" id="homeBlogContainer">
-          <div class="col-12 text-center">
+          <!-- <div class="col-12 text-center">
             <p>Loading blogs...</p>
-          </div>
+          </div> -->
           <!-- Single Item -->
-          <div class="col-xl-4 col-md-6 col-lg-6 mb-30">
+          <!-- <div class="col-xl-4 col-md-6 col-lg-6 mb-30"> -->
+          <div class="blog-card-column">
             <div
               class="home-blog-style-three-item color-style-one wow fadeInUp"
             >
@@ -1386,7 +1389,8 @@
 
           <!-- End Single Item-->
           <!-- Single Item -->
-          <div class="col-xl-4 col-md-6 col-lg-6 mb-30">
+          <!-- <div class="col-xl-4 col-md-6 col-lg-6 mb-30"> -->
+          <div class="blog-card-column">
             <div
               class="home-blog-style-three-item wow fadeInUp"
               data-wow-delay="200ms"
@@ -1427,7 +1431,8 @@
           </div>
           <!-- End Single Item -->
           <!-- Single Item -->
-          <div class="col-xl-4 col-md-6 col-lg-6 mb-30">
+          <!-- <div class="col-xl-4 col-md-6 col-lg-6 mb-30"> -->
+          <div class="blog-card-column">
             <div
               class="home-blog-style-three-item color-style-three wow fadeInUp"
               data-wow-delay="400ms"
@@ -1628,6 +1633,10 @@
     <!-- Start Footer 
     ============================================= -->
     <footer class="footer-style-three bg-gray-gradient-secondary">
+      <div class="footer-deer" aria-hidden="true">
+        <span class="footer-deer-bubble">Hi! 👋</span>
+        <img src="img/smalldeer.png" alt="" />
+      </div>
       <div class="footer-shape-style-three">
         <img src="img/shape/7.png" alt="Image Not Found" />
         <img src="img/shape/5.png" alt="Image Not Found" />
@@ -1941,38 +1950,46 @@
       document.addEventListener("DOMContentLoaded", loadTestimonials);
     </script>
     <script>
-      const PUBLISHED_BLOG_API = "http://localhost:8080/api/blogs/published";
+      const API_BASE = "http://localhost:8080";
+      const PUBLISHED_BLOG_API = API_BASE + "/api/blogs/published";
 
       async function loadHomeBlogs() {
         const container = document.getElementById("homeBlogContainer");
+        if (!container) return;
+
+        // Static blogs (HTML me likhe hue) ko fallback ke roop me save kar lo
+        const fallbackHTML = container.innerHTML;
+
+        // Backend 4 second me na bole to chhod do
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 4000);
 
         try {
-          const response = await fetch(PUBLISHED_BLOG_API);
+          const response = await fetch(PUBLISHED_BLOG_API, {
+            signal: controller.signal,
+          });
+          clearTimeout(timer);
 
           if (!response.ok) {
-            throw new Error("Failed to load blogs");
+            throw new Error("HTTP " + response.status);
           }
 
           const blogs = await response.json();
 
-          console.log("Published blogs:", blogs);
-
-          if (!blogs || blogs.length === 0) {
-            container.innerHTML = `
-              <div class="col-12 text-center">
-                <p>No blog posts available.</p>
-              </div>
-            `;
+          // Backend chal raha hai par koi blog nahi -> static blogs rehne do
+          if (!Array.isArray(blogs) || blogs.length === 0) {
+            console.info(
+              "No published blogs in backend. Showing static blogs.",
+            );
             return;
           }
 
-          // Show latest 4 published blogs
-          const latestBlogs = blogs.slice(0, 4);
-
-          container.innerHTML = latestBlogs
+          // Backend ke latest 4 blogs dikhao
+          container.innerHTML = blogs
+            .slice(0, 4)
             .map((blog) => {
               const image = blog.imageUrl
-                ? "http://localhost:8080" + blog.imageUrl
+                ? API_BASE + blog.imageUrl
                 : "img/blog/7.webp";
 
               const date = blog.createdAt
@@ -1983,96 +2000,77 @@
                   })
                 : "";
 
+              const link = "admin/blog-details.html?id=" + blog.id;
+
               return `
-              <div class="blog-card-column">
-                <div
-                  class="home-blog-style-three-item color-style-one wow fadeInUp"
-                >
+            <div class="blog-card-column">
+              <div class="home-blog-style-three-item color-style-one">
 
-                  <div class="thumb">
-                    <img
-                      src="${image}"
-                      alt="${escapeBlogHTML(blog.title)}"
-                      width:100%;height:100%;object-fit:cover;
-                    />
-
-                    <div class="meta">
-                      <a href="#">
-                        ${escapeBlogHTML(blog.category || "Blog")}
-                      </a>
-                    </div>
+                <div class="thumb">
+                  <img
+                    src="${image}"
+                    alt="${escapeBlogHTML(blog.title || "Blog")}"
+                    style="width:100%;height:100%;object-fit:cover;"
+                    onerror="this.src='img/blog/7.webp'"
+                  />
+                  <div class="meta">
+                    <a href="#">${escapeBlogHTML(blog.category || "Blog")}</a>
                   </div>
-
-                  <div class="info">
-
-                    <h3 class="blog-title">
-                      <a href="admin/blog-details.html?id=${blog.id}" class="read-more">
-                        ${escapeBlogHTML(blog.title || "")}
-                      </a>
-                    </h3>
-          
-                  
-
-                    <p class="blog-short-description">
-                       ${escapeBlogHTML(blog.content || "")}
-                    </p>
-                       <a href="admin/blog-details.html?id=${blog.id}" class="read-more">
-              Read More →
-            </a>
-                    <div class="blog-meta">
-                      <ul>
-                        <li>
-                          By-
-                          <a href="#">
-                            ${escapeBlogHTML(
-                              blog.author || "Millennium Kidss, Nagpur",
-                            )}
-                          </a>
-                        </li>
-
-                        <li>${date}</li>
-                      </ul>
-                    </div>
-
-                  </div>
-
-                  <a
-                    href="blog-details.html?id=${blog.id}"
-                    class="btn-circle"
-                  >
-                    <img
-                      src="img/icon/67.png"
-                      alt="Read Blog"
-                    />
-                  </a>
-
                 </div>
+
+                <div class="info">
+                  <h3 class="blog-title">
+                    <a href="${link}">${escapeBlogHTML(blog.title || "")}</a>
+                  </h3>
+
+                  <p class="blog-short-description">
+                    ${escapeBlogHTML(blog.content || "")}
+                  </p>
+
+                  <a href="${link}" class="read-more">Read More →</a>
+
+                  <div class="blog-meta">
+                    <ul>
+                      <li>By-
+                        <a href="#">${escapeBlogHTML(
+                          blog.author || "Millennium Kidss, Nagpur",
+                        )}</a>
+                      </li>
+                      <li>${date}</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <a href="${link}" class="btn-circle">
+                  <img src="img/icon/67.png" alt="Read Blog" />
+                </a>
               </div>
-            `;
+            </div>
+          `;
             })
             .join("");
         } catch (error) {
-          console.error("Error loading homepage blogs:", error);
-
-          container.innerHTML = `
-            <div class="col-12 text-center">
-              <p>Unable to load blogs.</p>
-            </div>
-          `;
+          clearTimeout(timer);
+          // Backend band / CORS / timeout -> static blogs waise hi rahenge
+          console.warn(
+            "Backend blogs not available, showing static blogs:",
+            error,
+          );
+          container.innerHTML = fallbackHTML;
         }
       }
 
       function escapeBlogHTML(value) {
         return String(value).replace(
           /[&<>"']/g,
-          (character) =>
+          (c) =>
             ({
               "&": "&amp;",
               "<": "&lt;",
               ">": "&gt;",
               '"': "&quot;",
               "'": "&#39;",
-            })[character],
+            })[c],
         );
       }
 

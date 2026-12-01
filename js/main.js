@@ -289,44 +289,68 @@
 
 
 
+		// /* ==================================================
+        //     # Course One Carousel
+        //  ===============================================*/
+
+		// var courseOne = new Swiper('.course-style-one-carousel', {
+		// 	spaceBetween: 10,
+		// 	navigation: {
+		// 		nextEl: '.swiper-button-next',
+		// 		prevEl: '.swiper-button-prev',
+		// 	},
+		// 	loop: true,
+		// 	loopedSlides: 5,
+		// });
+		// var courseBullet = new Swiper('.course-style-one-bullet', {
+		// 	spaceBetween: 0,
+		// 	slidesPerView: 'auto',
+		// 	touchRatio: 0.2,
+		// 	slideToClickedSlide: true,
+		// 	loop: true,
+		// 	loopedSlides: 5,
+		// 	spaceBetween: 15,
+		// 	breakpoints: {
+		// 		768: {
+		// 			slidesPerView: 2,
+		// 		},
+		// 		992: {
+		// 			slidesPerView: 2,
+		// 		},
+		// 		1200: {
+		// 			slidesPerView: 3,
+		// 		},
+		// 		1400: {
+		// 			slidesPerView: 4,
+		// 		},
+		// 	},
+		// });
+		// courseBullet.controller.control = courseOne;
+
+
+
 		/* ==================================================
-            # Course One Carousel
-         ===============================================*/
-
-		var courseOne = new Swiper('.course-style-one-carousel', {
-			spaceBetween: 10,
-			navigation: {
-				nextEl: '.swiper-button-next',
-				prevEl: '.swiper-button-prev',
-			},
-			loop: true,
-			loopedSlides: 5,
-		});
-		var courseBullet = new Swiper('.course-style-one-bullet', {
-			spaceBetween: 0,
-			slidesPerView: 'auto',
-			touchRatio: 0.2,
-			slideToClickedSlide: true,
-			loop: true,
-			loopedSlides: 5,
-			spaceBetween: 15,
-			breakpoints: {
-				768: {
-					slidesPerView: 2,
-				},
-				992: {
-					slidesPerView: 2,
-				},
-				1200: {
-					slidesPerView: 3,
-				},
-				1400: {
-					slidesPerView: 4,
-				},
-			},
-		});
-		courseBullet.controller.control = courseOne;
-
+    # Course One Carousel (Why Choose cards)
+ ===============================================*/
+var courseBullet = new Swiper('.course-style-one-bullet', {
+	loop: false,
+	rewind: true,
+	slidesPerView: 2,
+	spaceBetween: 16,
+	speed: 700,
+	autoplay: {
+		delay: 2500,
+		disableOnInteraction: false,
+		pauseOnMouseEnter: true
+	},
+	breakpoints: {
+		1200: {
+			slidesPerView: 4,
+			autoplay: false,
+			allowTouchMove: false
+		}
+	}
+});
 
 		/* ==================================================
             # Course Inner Carousel

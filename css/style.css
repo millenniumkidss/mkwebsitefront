@@ -5403,7 +5403,7 @@ ul.list-style-two li:first-child {
 }
 
 .banner-style-nine-items .thumb img {
-  height: 90%;
+  /* height: 90%; */
   margin-top: 100px;
 }
 
@@ -6293,6 +6293,10 @@ nav.woocommerce-pagination {
 .course-style-one-bullet {
   margin-bottom: 50px;
   overflow: hidden;
+}
+
+.course-style-one-bullet.swiper {
+  overflow: visible;
 }
 
 .swiper-slide.swiper-slide-active .course-bullet-item {
@@ -8393,7 +8397,7 @@ ul.curriculum-list li .right-content i {
 }
 
 .about-style-three-info .fact-style-two .fun-fact {
-  background: var(--white);
+  /* background: var(--white); */
   padding-right: 50px;
   border-right: 1px solid #dddddd;
   margin-right: 50px;
@@ -19061,5 +19065,1118 @@ footer.dark-optional .footer-bottom p {
       flex: 0 0 25%;
       max-width: 25%;
     }
+  }
+}
+
+/* ==========================================
+   MILLENNIUM KIDSS - DAYCARE HERO BACKGROUND
+========================================== */
+
+.daycare-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      circle at 85% 30%,
+      rgba(255, 220, 190, 0.35),
+      transparent 25%
+    ),
+    radial-gradient(
+      circle at 10% 90%,
+      rgba(180, 235, 211, 0.35),
+      transparent 28%
+    ),
+    linear-gradient(120deg, #fffaf0 0%, #f0fff8 50%, #fff5ed 100%);
+  padding: 110px 0;
+}
+
+/* Decorative circles */
+
+.daycare-hero .hero-decoration {
+  position: absolute;
+  border-radius: 50%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero-circle-one {
+  width: 280px;
+  height: 280px;
+  background: rgba(119, 215, 177, 0.15);
+  top: -100px;
+  left: -80px;
+}
+
+.hero-circle-two {
+  width: 180px;
+  height: 180px;
+  background: rgba(255, 190, 155, 0.18);
+  bottom: -70px;
+  left: 42%;
+}
+
+.hero-circle-three {
+  width: 350px;
+  height: 350px;
+  background: rgba(255, 220, 180, 0.18);
+  top: 5%;
+  right: -150px;
+}
+
+/* Floating stars */
+
+.daycare-hero .hero-star {
+  position: absolute;
+  color: #20ae91;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.star-one {
+  top: 18%;
+  left: 16%;
+  font-size: 30px;
+}
+
+.star-two {
+  top: 65%;
+  left: 48%;
+  font-size: 38px;
+  color: #f3ad70 !important;
+}
+
+.star-three {
+  top: 20%;
+  right: 12%;
+  font-size: 25px;
+}
+
+/* Keep banner content above decorations */
+
+.daycare-hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Heading */
+
+.daycare-hero .info h2 {
+  color: #171322;
+}
+
+.daycare-hero .info h2 strong {
+  color: #159f70;
+}
+
+/* Mascot image */
+
+.daycare-hero .thumb img {
+  position: relative;
+  z-index: 2;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 767px) {
+  .daycare-hero {
+    padding: 65px 0;
+  }
+
+  .hero-circle-one {
+    width: 170px;
+    height: 170px;
+  }
+
+  .hero-circle-three {
+    width: 200px;
+    height: 200px;
+  }
+
+  .star-two {
+    display: none;
+  }
+}
+
+.heading-deer {
+  margin-bottom: 12px;
+}
+
+.heading-deer img {
+  width: 75px;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+.daycare-hero .info {
+  margin-top: -45px;
+}
+
+.heading-deer {
+  margin-bottom: 8px;
+}
+
+.daycare-hero .info h2 {
+  margin-top: 0;
+}
+
+/* Move green circle slightly upward */
+.daycare-hero .hero-circle-two {
+  bottom: -30px !important;
+  left: 42%;
+}
+
+/* Move baby with caretaker image upward */
+.daycare-hero .thumb {
+  position: relative;
+  top: -45px;
+}
+
+/* Move deer and heading upward */
+.daycare-hero .heading-deer {
+  position: relative;
+  top: -35px;
+  margin-bottom: 8px;
+}
+
+.daycare-hero .info h2 {
+  position: relative;
+  top: -35px;
+  margin-top: 0;
+}
+
+/* Mobile adjustment */
+@media (max-width: 767px) {
+  .daycare-hero .thumb {
+    top: -15px;
+  }
+
+  .daycare-hero .heading-deer,
+  .daycare-hero .info h2 {
+    top: -15px;
+  }
+}
+/* Reduce both deer images on desktop only */
+/* @media (min-width: 992px) {
+  .daycare-hero .thumb img {
+    transform: scale(0.88);
+  }
+} */
+@media (min-width: 992px) {
+  .deer-girl,
+  .deer-boy {
+    /* width: 85%; */
+    width: 60%;
+    height: auto;
+    padding: 20px;
+  }
+}
+.daycare-hero {
+  padding: 40px 0 60px;
+}
+
+.daycare-hero .banner-style-nine-items {
+  padding: 0 !important;
+  min-height: 0 !important;
+}
+
+.daycare-hero .row.align-items-center {
+  align-items: flex-start !important;
+}
+
+/* remove the visual-only offsets */
+.daycare-hero .info {
+  margin-top: 0;
+}
+.daycare-hero .info h2,
+.daycare-hero .heading-deer,
+.daycare-hero .thumb {
+  top: 0;
+}
+/* ==========================================
+   CATEGORY SECTION - soft lavender + mint
+========================================== */
+.category-style-one-area {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      circle at 8% 15%,
+      rgba(200, 190, 245, 0.35),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 92% 85%,
+      rgba(180, 235, 211, 0.4),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 70% 10%,
+      rgba(255, 220, 190, 0.3),
+      transparent 25%
+    ),
+    linear-gradient(135deg, #fbf9ff 0%, #f3fcf8 55%, #fff8f1 100%);
+}
+
+/* big soft blob, top right */
+.category-style-one-area::before {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  top: -120px;
+  right: -90px;
+  border-radius: 50%;
+  background: rgba(255, 205, 220, 0.3);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* dotted pattern, bottom left */
+.category-style-one-area::after {
+  content: "";
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  bottom: 30px;
+  left: 20px;
+  background-image: radial-gradient(#b7a9f0 2px, transparent 2px);
+  background-size: 20px 20px;
+  opacity: 0.45;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ==========================================
+   ABOUT SECTION - warm peach + mint
+========================================== */
+.about-style-three-area {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      circle at 5% 80%,
+      rgba(255, 205, 180, 0.35),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 95% 20%,
+      rgba(180, 235, 211, 0.4),
+      transparent 30%
+    ),
+    linear-gradient(120deg, #fffaf3 0%, #fff6f8 50%, #f2fbff 100%);
+}
+
+/* dashed ring, top left */
+.about-style-three-area::before {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  top: 40px;
+  left: -90px;
+  border-radius: 50%;
+  border: 3px dashed rgba(32, 174, 145, 0.3);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* soft sky-blue blob, bottom right */
+.about-style-three-area::after {
+  content: "";
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  bottom: -110px;
+  right: -80px;
+  border-radius: 50%;
+  background: rgba(170, 220, 250, 0.28);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* keep content above the decorations */
+.category-style-one-area .container,
+.about-style-three-area .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* mobile: shrink decorations */
+@media (max-width: 767px) {
+  .category-style-one-area::before,
+  .about-style-three-area::after {
+    width: 180px;
+    height: 180px;
+  }
+  .category-style-one-area::after,
+  .about-style-three-area::before {
+    display: none;
+  }
+}
+
+/* ==========================================
+   DEER PLAY STRIP
+========================================== */
+.deer-play-strip {
+  position: relative;
+  height: 160px;
+  overflow: hidden; /* page me horizontal scroll nahi aayega */
+  background: linear-gradient(180deg, #f3fcf8 0%, #fffaf3 100%);
+}
+
+/* zameen ki dotted line */
+.deer-ground {
+  position: absolute;
+  bottom: 14px;
+  left: 0;
+  width: 100%;
+  border-top: 3px dashed rgba(32, 174, 145, 0.35);
+}
+
+.deer-play-strip img {
+  height: 110px;
+  width: auto;
+  display: block;
+}
+
+/* ---------- 1. Daudta deer (left -> right -> wapas) ---------- */
+.deer-runner {
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  animation: deerRun 18s linear infinite;
+}
+
+.deer-runner img {
+  animation: deerBob 0.45s ease-in-out infinite; /* daudte waqt upar-neeche */
+}
+
+@keyframes deerRun {
+  0% {
+    transform: translateX(-150px) scaleX(1);
+  }
+  48% {
+    transform: translateX(calc(100vw + 20px)) scaleX(1);
+  }
+  50% {
+    transform: translateX(calc(100vw + 20px)) scaleX(-1);
+  }
+  98% {
+    transform: translateX(-150px) scaleX(-1);
+  }
+  100% {
+    transform: translateX(-150px) scaleX(1);
+  }
+}
+
+@keyframes deerBob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+/* ---------- 2. Kudta deer (ek jagah jump) ---------- */
+.deer-jumper {
+  position: absolute;
+  bottom: 16px;
+  left: 20%;
+}
+
+.deer-jumper img {
+  animation: deerJump 1.6s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes deerJump {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 0.95);
+  }
+  40% {
+    transform: translateY(-70px) scale(0.95, 1.05);
+  }
+  60% {
+    transform: translateY(-70px) scale(0.95, 1.05);
+  }
+  85% {
+    transform: translateY(0) scale(1.05, 0.9);
+  }
+}
+
+/* ---------- 3. Ball ke saath khelta deer ---------- */
+.deer-ball-wrap {
+  position: absolute;
+  bottom: 16px;
+  right: 18%;
+}
+
+.deer-ball-img {
+  animation: deerPlay 2.4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes deerPlay {
+  0%,
+  100% {
+    transform: rotate(-4deg) translateY(0);
+  }
+  25% {
+    transform: rotate(4deg) translateY(-14px);
+  }
+  50% {
+    transform: rotate(-4deg) translateY(0);
+  }
+  75% {
+    transform: rotate(4deg) translateY(-8px);
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+  .deer-play-strip {
+    height: 110px;
+  }
+  .deer-play-strip img {
+    height: 70px;
+  }
+  .deer-jumper {
+    left: 8%;
+  }
+  .deer-ball-wrap {
+    right: 6%;
+  }
+}
+
+/* jinko animation pasand nahi (accessibility) */
+@media (prefers-reduced-motion: reduce) {
+  .deer-play-strip * {
+    animation: none !important;
+  }
+}
+/* ==========================================
+   WHY CHOOSE - JUMPING DEER (section ke end par)
+========================================== */
+.course-style-two-area {
+  position: relative;
+}
+
+.why-deer-jump {
+  position: absolute;
+  bottom: 0; /* section ki last line par */
+  right: 8%;
+  z-index: 3;
+  text-align: center;
+  pointer-events: none;
+}
+
+.why-deer-jump img {
+  height: 120px;
+  width: auto;
+  display: block;
+  position: relative;
+  animation: whyDeerJump 1.6s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.why-deer-shadow {
+  display: block;
+  width: 70px;
+  height: 10px;
+  margin: 2px auto 8px;
+  border-radius: 50%;
+  background: rgba(32, 174, 145, 0.25);
+  animation: whyDeerShadow 1.6s ease-in-out infinite;
+}
+
+@keyframes whyDeerJump {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 0.95);
+  }
+  40%,
+  60% {
+    transform: translateY(-50px) scale(0.95, 1.05);
+  }
+  85% {
+    transform: translateY(0) scale(1.05, 0.9);
+  }
+}
+
+@keyframes whyDeerShadow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  40%,
+  60% {
+    transform: scale(0.6);
+    opacity: 0.5;
+  }
+}
+
+@media (max-width: 767px) {
+  .why-deer-jump {
+    right: 4%;
+  }
+  .why-deer-jump img {
+    height: 75px;
+  }
+  .why-deer-shadow {
+    width: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why-deer-jump img,
+  .why-deer-shadow {
+    animation: none !important;
+  }
+}
+/* ==========================================
+   CONTACT FORM - DEER PLAYING FOOTBALL
+========================================== */
+.deer-football {
+  position: relative;
+  width: min(460px, 92%);
+  height: 160px;
+  margin: 20px auto 0;
+  pointer-events: none;
+}
+/* deer + ball ek saath, taaki ball pair ke paas hi rahe */
+.deer-player {
+  position: absolute;
+  bottom: 12px;
+  left: 4%;
+  display: inline-block;
+}
+
+.football-ground {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  width: 100%;
+  border-top: 3px dashed rgba(255, 255, 255, 0.6);
+}
+
+/* deer */
+.deer-kicker {
+  display: block;
+  height: 130px;
+  width: auto;
+  transform-origin: bottom center;
+  animation: deerKick 3s ease-in-out infinite;
+}
+
+/* football */
+.football {
+  position: absolute;
+  bottom: 0;
+  left: 100%; /* deer image ke right edge se shuru */
+  margin-left: -62px; /* pair se touch karne ke liye andar kheencho */
+  font-size: 34px;
+  line-height: 1;
+  animation: ballMove 3s ease-in-out infinite;
+}
+
+.football-shadow {
+  position: absolute;
+  bottom: -4px;
+  left: 100%;
+  margin-left: -60px;
+  width: 30px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(32, 174, 145, 0.22);
+  animation: ballShadow 3s ease-in-out infinite;
+}
+
+/* deer lat maarta hai (cycle ke start me) */
+@keyframes deerKick {
+  0% {
+    transform: rotate(0);
+  }
+  6% {
+    transform: rotate(-7deg) translateX(-6px);
+  }
+  14% {
+    transform: rotate(4deg) translateX(8px);
+  }
+  25%,
+  100% {
+    transform: rotate(0) translateX(0);
+  }
+}
+
+/* ball bounce karke aage jaati hai aur wapas aati hai */
+@keyframes ballMove {
+  0% {
+    transform: translate(0, 0) rotate(0);
+  }
+  20% {
+    transform: translate(60px, -60px) rotate(220deg);
+  }
+  38% {
+    transform: translate(120px, 0) rotate(440deg);
+  }
+  52% {
+    transform: translate(165px, -28px) rotate(600deg);
+  }
+  66% {
+    transform: translate(200px, 0) rotate(760deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(-120deg);
+  }
+}
+
+@keyframes ballShadow {
+  0% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+  20% {
+    transform: translateX(60px) scale(0.5);
+    opacity: 0.4;
+  }
+  38% {
+    transform: translateX(120px) scale(1);
+    opacity: 1;
+  }
+  52% {
+    transform: translateX(165px) scale(0.7);
+    opacity: 0.6;
+  }
+  66% {
+    transform: translateX(200px) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* mobile */
+@media (max-width: 767px) {
+  .deer-football {
+    height: 110px;
+  }
+  .deer-kicker {
+    height: 80px;
+  }
+  .football {
+    left: 120px;
+    font-size: 24px;
+  }
+  .football-shadow {
+    left: 122px;
+    width: 22px;
+  }
+  @keyframes ballMove {
+    0% {
+      transform: translate(0, 0) rotate(0);
+    }
+    20% {
+      transform: translate(35px, -40px) rotate(220deg);
+    }
+    38% {
+      transform: translate(70px, 0) rotate(440deg);
+    }
+    66% {
+      transform: translate(120px, 0) rotate(760deg);
+    }
+    100% {
+      transform: translate(0, 0) rotate(-120deg);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deer-kicker,
+  .football,
+  .football-shadow {
+    animation: none !important;
+  }
+}
+/* testimonial section me deer ke liye jagah */
+.testimonial-style-two-area {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 20px;
+}
+
+/* ground line ka color (light background ke liye) */
+.football-ground {
+  border-top: 3px dashed rgba(32, 174, 145, 0.45);
+}
+
+/* shadow thoda halka */
+.football-shadow {
+  background: rgba(32, 174, 145, 0.22);
+}
+/* ==========================================
+   BLOG SECTION - soft lavender + peach + sky
+========================================== */
+.blog-area.home-blog-style-two {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      circle at 6% 20%,
+      rgba(255, 205, 220, 0.38),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 94% 75%,
+      rgba(170, 220, 250, 0.4),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 60% 5%,
+      rgba(255, 228, 190, 0.35),
+      transparent 26%
+    ),
+    linear-gradient(135deg, #fff9fb 0%, #f7f5ff 50%, #f1faff 100%) !important;
+}
+
+/* dotted pattern, top right */
+.blog-area.home-blog-style-two::before {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  top: 30px;
+  right: 30px;
+  background-image: radial-gradient(#f3a9c0 2px, transparent 2px);
+  background-size: 20px 20px;
+  opacity: 0.4;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* dashed ring, bottom left */
+.blog-area.home-blog-style-two::after {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  bottom: -90px;
+  left: -80px;
+  border-radius: 50%;
+  border: 3px dashed rgba(167, 139, 250, 0.35);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.blog-area.home-blog-style-two .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================
+   FOOTER - soft mint / teal (alag dikhne ke liye)
+========================================== */
+footer.footer-style-three {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      circle at 10% 90%,
+      rgba(180, 235, 211, 0.55),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 90% 15%,
+      rgba(255, 220, 190, 0.4),
+      transparent 30%
+    ),
+    linear-gradient(180deg, #eefaf5 0%, #e3f6ee 100%) !important;
+  border-top: 3px dashed rgba(32, 174, 145, 0.35);
+}
+
+footer.footer-style-three .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* mobile */
+@media (max-width: 767px) {
+  .blog-area.home-blog-style-two::before,
+  .blog-area.home-blog-style-two::after {
+    display: none;
+  }
+}
+/* Teeno blog cards barabar height */
+.home-blog-style-two-item {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+/* ===== BLOG: images same size + meta box same size ===== */
+.home-blog-style-two-item .thumb {
+  position: relative;
+  height: 240px;
+  overflow: hidden;
+}
+
+.home-blog-style-two-item .thumb > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+/* meta box (category + date) teeno me ek jaisa: dono alag-alag line me */
+.home-blog-style-two-item .thumb ul.blog-meta {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  flex-wrap: nowrap;
+  padding-top: 16px;
+  padding-bottom: 8px;
+  z-index: 3;
+}
+
+@media (max-width: 767px) {
+  .home-blog-style-two-item .thumb {
+    height: 200px;
+  }
+}
+
+/* ===== BLOG: cute pastel meta box (3 alag colors) ===== */
+.home-blog-style-two-item .thumb ul.blog-meta {
+  --meta-bg: #ffe3ec; /* default: baby pink */
+  background: var(--meta-bg);
+  border-top-right-radius: 18px;
+  padding: 14px 24px 8px;
+}
+
+/* box ke kone ka curve usi color me */
+.home-blog-style-two-item .thumb ul.blog-meta::after {
+  box-shadow: 0 20px 0 0 var(--meta-bg);
+}
+
+/* Card 1: baby pink */
+.col-xl-4:nth-child(1) .home-blog-style-two-item .thumb ul.blog-meta {
+  --meta-bg: #ffe3ec;
+}
+/* Card 2: mint */
+.col-xl-4:nth-child(2) .home-blog-style-two-item .thumb ul.blog-meta {
+  --meta-bg: #dcf5e8;
+}
+/* Card 3: lavender */
+.col-xl-4:nth-child(3) .home-blog-style-two-item .thumb ul.blog-meta {
+  --meta-bg: #ebe3ff;
+}
+
+/* category pill */
+.home-blog-style-two-item .thumb ul.blog-meta li a {
+  background: #ffffff;
+  color: #d9588a;
+  border: 1px solid #f7b6cd;
+  font-weight: 500;
+}
+.col-xl-4:nth-child(2) .home-blog-style-two-item .thumb ul.blog-meta li a {
+  color: #159f70;
+  border-color: #9ddbbd;
+}
+.col-xl-4:nth-child(3) .home-blog-style-two-item .thumb ul.blog-meta li a {
+  color: #7a5ad6;
+  border-color: #c9b8f5;
+}
+
+/* date text */
+.home-blog-style-two-item .thumb ul.blog-meta li {
+  color: #5b5566;
+}
+.home-blog-style-two-item .thumb ul.blog-meta li i {
+  color: #f08fb0;
+}
+.deer-right {
+  animation: runRight 20s linear infinite;
+}
+.deer-left {
+  animation: runLeft 20s linear infinite;
+}
+
+@keyframes runRight {
+  0% {
+    transform: translateX(-150px);
+    opacity: 1;
+  }
+  48% {
+    transform: translateX(calc(100vw + 20px));
+    opacity: 1;
+  }
+  49%,
+  100% {
+    transform: translateX(calc(100vw + 20px));
+    opacity: 0;
+  }
+}
+
+@keyframes runLeft {
+  0%,
+  50% {
+    transform: translateX(calc(100vw + 20px));
+    opacity: 0;
+  }
+  51% {
+    transform: translateX(calc(100vw + 20px));
+    opacity: 1;
+  }
+  99% {
+    transform: translateX(-150px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-150px);
+    opacity: 0;
+  }
+}
+
+/* ===== FOOTER DEER (right bottom) ===== */
+.footer-deer {
+  position: absolute;
+  right: 4%;
+  bottom: 70px; /* social icons wali bottom bar ke upar */
+  z-index: 3;
+  pointer-events: none;
+}
+
+.footer-deer img {
+  display: block;
+  height: clamp(90px, 11vw, 150px);
+  width: auto;
+  transform-origin: bottom center;
+  animation:
+    deerBreathe 3s ease-in-out infinite,
+    deerTilt 6s ease-in-out infinite;
+}
+
+/* saans lena */
+@keyframes deerBreathe {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.02, 1.04);
+  }
+}
+
+/* sar ghumana (poora deer halka sa tilt) */
+@keyframes deerTilt {
+  0%,
+  60%,
+  100% {
+    rotate: 0deg;
+  }
+  70% {
+    rotate: -4deg;
+  }
+  80% {
+    rotate: 3deg;
+  }
+  90% {
+    rotate: -2deg;
+  }
+}
+
+/* "Hi!" bubble */
+.footer-deer-bubble {
+  position: absolute;
+  top: -34px;
+  left: -22px;
+  background: #fff;
+  color: #159f70;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 5px 14px;
+  border-radius: 18px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  opacity: 0;
+  transform: scale(0.6);
+  transform-origin: bottom right;
+  animation: bubblePop 6s ease-in-out infinite;
+}
+.footer-deer-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  right: 18px;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  transform: rotate(45deg);
+}
+@keyframes bubblePop {
+  0%,
+  62%,
+  100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  70%,
+  88% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 767px) {
+  .footer-deer {
+    right: 3%;
+    bottom: 100px;
+  }
+  .footer-deer img {
+    height: 80px;
+  }
+  .footer-deer-bubble {
+    font-size: 12px;
+    top: -28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-deer img,
+  .footer-deer-bubble {
+    animation: none !important;
+  }
+  .footer-deer-bubble {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Yellow "Preschool & Daycare" box */
+.banner-style-eight-info h1 .banner-tag {
+  display: inline-block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin-top: 10px;
+  padding: 8px 20px;
+  background: #ffed29;
+  color: #7f4f24;
+  border: 2px solid #fff;
+  border-radius: 10px;
+  line-height: 1.2;
+  white-space: normal;
+}
+
+@media (max-width: 767px) {
+  .banner-style-eight-info h1 .banner-tag {
+    font-size: 0.8em;
+    padding: 6px 14px;
   }
 }
