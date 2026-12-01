@@ -1,6 +1,4 @@
-const API_URL = "mkwebsitebackend-production.up.railway.app";
-
-
+const API_URL = "https://mkwebsitebackend-production.up.railway.app";
 document.addEventListener("DOMContentLoaded", function () {
 
     const loginForm =
