@@ -228,8 +228,9 @@
     <script>
       "use strict";
 
-      const API_URL = "http://localhost:8080/api/enquiries/all";
-
+      // const API_URL = "http://localhost:8080/api/enquiries/all";
+      const API_URL =
+        "https://mkwebsitebackend-production.up.railway.app/api/enquiries/all";
       let allEnquiries = [];
 
       /* ADMIN SESSION */
@@ -453,28 +454,6 @@
             statusSelect.appendChild(option);
           });
 
-          // statusTag.className = "status " + (statusClasses[status] || "new");
-
-          // statusTag.textContent = status;
-          // statusCell.appendChild(statusTag);
-          /* When status is changed */
-          // statusSelect.addEventListener("change", function () {
-          //   const newStatus = this.value;
-
-          //   console.log("Status changed:", {
-          //     enquiryId: item.id,
-          //     oldStatus: currentStatus || "New",
-          //     newStatus: newStatus,
-          //   });
-
-          //   // TEMPORARY FRONTEND UPDATE
-          //   // Backend connection will be added later.
-          //   item.status = newStatus;
-
-          //   updateStatistics();
-          //   // displayEnquiries();
-          // });
-
           statusSelect.addEventListener("change", async function () {
             const newStatus = this.value;
             const oldStatus = item.status || "New";
@@ -487,7 +466,7 @@
 
             try {
               const response = await fetch(
-                `http://localhost:8080/api/enquiries/${item.id}`,
+                `https://mkwebsitebackend-production.up.railway.app/api/enquiries/${item.id}`,
                 {
                   method: "PUT",
                   headers: {

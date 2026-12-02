@@ -33,7 +33,7 @@
           <span>Enquiries</span>
         </a>
 
-        <a href="Review.html" class="nav-item">
+        <a href="review.html" class="nav-item">
           <span class="nav-icon">⭐</span>
           <span>Reviews</span>
         </a>
@@ -388,6 +388,7 @@
 ===================================================== -->
 
     <script>
+      const API_BASE = "https://mkwebsitebackend-production.up.railway.app";
       /* ===============================
        LOGIN CHECK
     =============================== */
@@ -422,9 +423,7 @@
 
       async function loadEnquiries() {
         try {
-          const response = await fetch(
-            "http://localhost:8080/api/enquiries/all",
-          );
+          const response = await fetch(`${API_BASE}/api/enquiries/all`);
 
           if (!response.ok) {
             throw new Error("Unable to load enquiries");
@@ -509,7 +508,8 @@
       // ===============================
       async function loadReviewCount() {
         try {
-          const response = await fetch("http://localhost:8080/api/reviews");
+          // const response = await fetch("http://localhost:8080/api/reviews");
+          const response = await fetch(`${API_BASE}/api/reviews`);
 
           if (!response.ok) {
             throw new Error("Unable to load reviews");
@@ -526,7 +526,8 @@
       // ===============================
       async function loadBlogCount() {
         try {
-          const response = await fetch("http://localhost:8080/api/blogs");
+          // const response = await fetch("http://localhost:8080/api/blogs");
+          const response = await fetch(`${API_BASE}/api/blogs`);
 
           if (!response.ok) {
             throw new Error("Unable to load blogs");

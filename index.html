@@ -1825,9 +1825,7 @@
         }
 
         try {
-          const response = await fetch(
-            "http://localhost:8080/api/reviews/testimonials",
-          );
+          const response = await fetch(`${API_BASE}/api/reviews/testimonials`);
 
           if (!response.ok) {
             throw new Error(
@@ -1950,7 +1948,8 @@
       document.addEventListener("DOMContentLoaded", loadTestimonials);
     </script>
     <script>
-      const API_BASE = "http://localhost:8080";
+      // const API_BASE = "http://localhost:8080";
+      const API_BASE = "https://mkwebsitebackend-production.up.railway.app";
       const PUBLISHED_BLOG_API = API_BASE + "/api/blogs/published";
 
       async function loadHomeBlogs() {

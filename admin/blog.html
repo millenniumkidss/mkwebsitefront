@@ -275,7 +275,9 @@
       }
     </script>
     <script>
-      const BLOG_API = "http://localhost:8080/api/blogs";
+      // const BLOG_API = "http://localhost:8080/api/blogs";
+      const API_BASE = "https://mkwebsitebackend-production.up.railway.app";
+      const BLOG_API = `${API_BASE}/api/blogs`;
 
       let allBlogs = [];
       let currentFilter = "all";
@@ -284,7 +286,9 @@
         const grid = document.getElementById("blogGrid");
 
         try {
-          const response = await fetch(BLOG_API);
+          const response = await fetch(`${BLOG_API}/${id}`, {
+            method: "DELETE",
+          });
 
           if (!response.ok) {
             throw new Error("Failed to load blogs");
@@ -369,9 +373,7 @@
                 })
               : "";
 
-            const image = blog.imageUrl
-              ? "http://localhost:8080" + blog.imageUrl
-              : "";
+            const image = blog.imageUrl ? API_BASE + blog.imageUrl : "";
 
             return `
         <article class="blog-card">

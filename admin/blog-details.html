@@ -175,7 +175,9 @@
     </div>
 
     <script>
-      const BLOG_API = "http://localhost:8080/api/blogs";
+      // const BLOG_API = "http://localhost:8080/api/blogs";
+      const API_BASE = "https://mkwebsitebackend-production.up.railway.app";
+      const BLOG_API = `${API_BASE}/api/blogs`;
 
       /* ===============================
        ESCAPE HTML
@@ -223,9 +225,7 @@
 
           /* IMAGE */
 
-          const image = blog.imageUrl
-            ? "http://localhost:8080" + blog.imageUrl
-            : "";
+          const image = blog.imageUrl ? API_BASE + blog.imageUrl : "";
 
           /* DATE */
 
